@@ -42,7 +42,7 @@ public class Main {
                             newAccount = new MortgageAccount(accountNumber, accountName, initialBalance);
                             break;
                         default:
-                            System.out.println("Invalid account type selected!\n");
+                            System.out.println("Invalid account type selected\n");
                             break;
                     }
                     if (newAccount == null) {
@@ -51,7 +51,7 @@ public class Main {
                     for (int i = 0; i < accountArr.length; i++) {
                         if (accountArr[i] == null) {
                             accountArr[i] = newAccount;
-                            System.out.println("Account Created Successfully!\n");
+                            System.out.println("Account Created Successfully\n");
                             break;
                         }
                     }
