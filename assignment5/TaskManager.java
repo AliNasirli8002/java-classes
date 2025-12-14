@@ -7,15 +7,24 @@ public class TaskManager{
     private Integer nextId = 1;
 
     public void addTask(String title, String description){
-        var task = new Task(nextId, title, description, false);
+        Task task = new Task(nextId, title, description, false);
         tasks.add(task);
     }
 
     public void removeTask(Integer id){
-        tasks.remove(id);
+        if (tasks == null){
+            return;
+        }
+        for (int i = 0; i < tasks.size(); i++){
+            Task task = tasks.get(i);
+            if (task.getId().equals(id)){
+                tasks.remove(i);
+                break;
+            }
+        }
     }
 
-    public void updateTask(integer id, String newTitle, String newDescription, Boolean completed){
+    public void updateTask(int id, String newTitle, String newDescription, Boolean completed){
         Task task = getTask(id);
         if (task != null){
             task.setTitle(newTitle);
@@ -32,7 +41,7 @@ public class TaskManager{
     }
 
     public Task search(String keyword){
-        if (keyword == null){
+        if (keyword == null || keyword.isBlank()){
             System.out.println("NO TASK FOUND");
             return null;
         }
@@ -49,7 +58,7 @@ public class TaskManager{
 
     public void getAllTasks(){
         for (Task task : tasks){
-            task.toString();
+            task.taskToString();
         }
     }
 

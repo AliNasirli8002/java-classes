@@ -49,7 +49,7 @@ public class Task {
         this.completed = true;
     }
 
-    public void toString() {
+    public void taskToString() {
         System.out.println("Task ID: " + id);
         System.out.println("Title: " + title);
         System.out.println("Description: " + description);

@@ -1,12 +1,11 @@
 package assignment5;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        TaskManager taskManager = new TaskManager()
+        TaskManager taskManager = new TaskManager();
         while(true){
             System.out.println("====== TASK MANAGER ======");
             System.out.println("1. Add task");
@@ -19,7 +18,7 @@ public class Main{
             System.out.println("8. Exit");
             System.out.println("Choose option:");
 
-            int choice = Integer.parseInt(sc.nextLine());\
+            int choice = Integer.parseInt(sc.nextLine());
 
             if (choice == 1){
                 System.out.println("Enter title:");
@@ -62,7 +61,7 @@ public class Main{
                 String keyword = sc.nextLine();
                 Task foundTask = taskManager.search(keyword);
                 if (foundTask != null){
-                    foundTask.toString();
+                    foundTask.taskToString();
                 }
             }
 
