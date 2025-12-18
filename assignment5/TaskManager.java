@@ -42,7 +42,7 @@ public class TaskManager{
 
     public Task search(String keyword){
         if (keyword == null || keyword.isBlank()){
-            System.out.println("NO TASK FOUND");
+            System.out.println("INCORRECT KEYWORD");
             return null;
         }
         for (Task task : tasks){
