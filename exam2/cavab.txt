@@ -1,0 +1,107 @@
+Difference between ArrayList and LinkedList.
+Answer: LinkedLists differ from ArrayLists with the way they store data- 
+being that every single element of the array contains the address of the next and previous elements 
+(with the exception of the first and last elements, the latter of which is refferred to by "tail".).
+Other difference include the amount of resources used when performing certain types of search algorithms on the arrays
+(going through all of the elements one by one takes significantly longer in LinkedLists due to the system having to check
+within an element to see the next one's address, while in ArrayLists all element addresses are known beforehand, not tied to the elements themselves.)
+
+Difference between HashMap and HashSet.
+Answer: The only differene between them is that HashSets only keep unique data, while HashMaps can have duplicates. The way they store data is the same-
+HashSets always have a HashMap in the background.
+
+Comparator vs Comparable.
+Answer: Comparable is used within a class to define its natural ordering, while Comparator is used externally to add custom logic without needing to modify
+the original class.
+
+What is Stream API?
+Answer: It is a way to process collections of data in Java that makes it more streamlined.
+
+What is terminal operation in streams?
+Answer: Terminal operations in streams are the finalizing ones that terminate the stream.
+They do not return anything.
+
+Explain Optional and its main uses.
+Answer: Optional is mainly used when any given method can return either usable data or null. It is used to better handle cases where no result is obtained from
+a given method.
+
+Why we need custom Exceptions? Create 1 custom exception:
+Answer: We need custom exceptions on occasions that the way a given method can be disrupted isn't covered by default exceptions,
+or when there is a business side disruption and not a code side one, where we still need to interrupt the process.
+---------------------------------------------------------------------
+Example:
+public class testException extends Exception{
+    public testException(String message){
+        super(message);
+    }
+
+    public testException(String message, Throwable cause){
+        super(message, cause);
+    }
+}
+
+What is difference between Abstract Class and Interface
+Answer: The simplest way to know the difference between them is by looking at the use cases:
+Abstract classes are used when both methods and values are generalized between multiple classes.
+Interfaces are used when only methods are generalized- values within Interfaces are always static, unable to be changed (usually used as constants).
+
+Show encapsulation, inheritance and polymorphism in code
+Answer: 
+---------------------------------------------------------------------
+1. Encapsulation:
+public class Person {
+    private Integer age;
+
+    public Integer getAge(){
+        return this.age;
+    }
+
+    public void setAge(Integer age){
+        this.age = age;
+    }
+}
+----------------------------------------------------------------------
+2. Inheritance:
+public class Animal {
+    void move(){
+        System.out.println("It moved.");
+    }
+}
+
+public class Dog extends Animal {
+    void speak(){
+        System.out.println("The dog barked.")
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog testDog = new dog();
+        dog.move(); // prints out "It moved."
+        dog.speak(); // prints out "The dog barked."
+    }
+}
+----------------------------------------------------------------------
+3. Polymorphism:
+public class Animal {
+    void sound(){
+        System.out.println("It made a sound.");
+    }
+}
+
+public class Dog extends Animal {
+    void sound(){
+        System.out.println("The dog barked.")
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal testDog = new dog();
+        dog.speak(); // prints out "The dog barked."
+    }
+}
+Difference between String and StringBuilder:
+Answer: Due to the nature of String variables (immutable), StringBuilders are used to prevent clutter, allowing for the creation of only variable
+instead of 3 or more to combine multiple strings. You can simply add on to the StringBuilder variable, where as with regular Strings, you would need
+a third String variable containing, for example, the result of their concatenation.
